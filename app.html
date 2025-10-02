@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/roles.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/modern-effects.css">
+    <link rel="stylesheet" href="css/enhanced-features.css">
+    <link rel="stylesheet" href="css/mobile-responsive.css">
+</head>
+<body class="app-page">
+    <!-- Sidebar: Sunucular -->
+    <div class="server-sidebar">
+        <div class="server-list-header">
+            <button id="dmServerBtn" class="server-icon dm-icon" title="Direkt Mesajlar">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+            </button>
+            <div class="server-separator"></div>
+        </div>
+        <div id="serverList" class="server-list"></div>
+        <button id="addServerBtn" class="server-icon add-server" title="Sunucu Ekle">+</button>
+    </div>
+    
+    <!-- Channels/Friends Sidebar -->
+    <div class="channel-sidebar">
+        <div class="sidebar-header">
+            <h2 id="sidebarTitle">Sunucu Adı</h2>
+            <button id="sidebarMenuBtn" class="icon-btn">⋮</button>
+        </div>
+        
+        <!-- Arkadaşlar Görünümü -->
+        <div id="friendsView" class="friends-view" style="display: none;">
+            <div class="search-bar-wrapper">
+                <input type="text" class="dm-search" placeholder="Konuşma ara veya başlat">
+            </div>
+            
+            <!-- Friends Tabs -->
+            <div class="friends-tabs" style="display: none;">
+                <button class="friends-tab active" data-tab="online">Çevrimiçi</button>
+                <button class="friends-tab" data-tab="all">Tümü</button>
+                <button class="friends-tab" data-tab="pending">Bekleyen</button>
+                <button class="friends-tab" data-tab="add">Arkadaş Ekle</button>
+            </div>
+            
+            <!-- Friends Content -->
+            <div id="friendsContent" class="friends-content" style="overflow-y: auto; flex: 1;"></div>
+            
+            <!-- Direkt Mesajlar Listesi -->
+            <div class="dm-section">
+                <div class="dm-section-header">
+                    <span>DİREKT MESAJLAR</span>
+                    <button class="dm-add-btn" title="Yeni DM Oluştur">+</button>
+                </div>
+                <div id="dmList" class="dm-list"></div>
+            </div>
+        </div>
+        
+        <!-- Kanallar Görünümü -->
+        <div id="channelsView" class="channels-view">
+            <div class="channel-category">
+                <div class="category-header">
+                    <span>Metin Kanalları</span>
+                </div>
+                <div id="channelList" class="channel-list"></div>
+            </div>
+            <button id="addChannelBtn" class="add-channel-btn">+ Kanal Ekle</button>
+        </div>
+        
+        <!-- Kullanıcı Paneli -->
+        <div class="user-panel">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img id="userAvatar" src="assets/default-avatar.png" alt="Avatar">
+                    <span id="userStatus" class="status-indicator"></span>
+                </div>
+                <div class="user-details">
+                    <div id="userDisplayName" class="username">Kullanıcı</div>
+                    <div id="userUsername" class="user-tag">#0000</div>
+                </div>
+            </div>
+            <div class="user-controls">
+                <button id="settingsBtn" class="icon-btn" title="Ayarlar">⚙️</button>
+                <button id="logoutBtn" class="icon-btn" title="Çıkış">🚪</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ana Chat Alanı -->
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="channel-info">
+                <span id="chatHeaderIcon">#</span>
+                <h3 id="chatHeaderTitle">Kanal Seçin</h3>
+            </div>
+            <div class="chat-actions">
+                <button id="memberListBtn" class="icon-btn" title="Üye Listesi">👥</button>
+            </div>
+        </div>
+        
+        <div class="chat-main">
+            <div id="messageList" class="message-list">
+                <div class="welcome-message">
+                    <h2>SecureChat'e Hoş Geldiniz!</h2>
+                    <p>Sohbete başlamak için bir kanal veya arkadaş seçin.</p>
+                </div>
+            </div>
+            
+            <!-- Üye Listesi -->
+            <div id="memberList" class="member-list" style="display: none;">
+                <h3>Üyeler</h3>
+                <div id="memberListContent"></div>
+            </div>
+            
+            <!-- Active Now Paneli (Friends için) -->
+            <div id="activeNowPanel" class="active-now-panel" style="display: none;">
+                <h3 class="active-now-title">Active Now</h3>
+                <div id="activeNowContent" class="active-now-content">
+                    <div class="active-now-empty">
+                        <div class="empty-state-icon">💤</div>
+                        <p>Şu anda aktif olan kimse yok</p>
+                        <p class="empty-state-subtitle">Arkadaşların bir şeyler yaptığında burada görünür.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="messageInput" class="message-input" style="display: none;">
+            <!-- Upload progress -->
+            <div id="uploadProgress" class="upload-progress" style="display: none;">
+                <div class="upload-progress-item">
+                    <div class="upload-file-icon">📎</div>
+                    <div class="upload-file-info">
+                        <div class="upload-file-name" id="uploadFileName">dosya.zip</div>
+                        <div class="upload-file-size">
+                            <span id="uploadFileSize">0 MB</span> / <span id="uploadTotalSize">0 MB</span>
+                        </div>
+                    </div>
+                    <div class="upload-progress-bar-container">
+                        <div class="upload-progress-bar" id="uploadProgressBar"></div>
+                        <div class="upload-progress-text" id="uploadProgressText">0%</div>
+                    </div>
+                    <button class="upload-cancel-btn" id="uploadCancelBtn" type="button">✕</button>
+                </div>
+            </div>
+            
+            <!-- Attachment preview -->
+            <div id="attachmentPreview" class="attachment-preview" style="display: none;">
+                <div class="attachment-preview-content">
+                    <div class="attachment-icon">📎</div>
+                    <div class="attachment-info">
+                        <div class="attachment-name" id="attachmentName"></div>
+                        <div class="attachment-size" id="attachmentSize"></div>
+                    </div>
+                    <button class="attachment-remove-btn" id="attachmentRemoveBtn" type="button">✕</button>
+                </div>
+            </div>
+            
+            <form id="messageForm">
+                <input type="file" id="fileInput" style="display: none;" />
+                <button type="button" id="attachFileBtn" class="attach-btn" title="Dosya ekle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                    </svg>
+                </button>
+                <input type="text" id="messageText" placeholder="Mesaj yazın..." autocomplete="off">
+                <button type="submit" class="btn-send">Gönder</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal: Sunucu Oluştur -->
+    <div id="createServerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sunucu Oluştur</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createServerForm">
+                <div class="form-group">
+                    <label for="serverName">Sunucu Adı</label>
+                    <input type="text" id="serverName" required minlength="3">
+                </div>
+                <div class="form-group">
+                    <label for="serverDescription">Açıklama (Opsiyonel)</label>
+                    <textarea id="serverDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal: Sunucu Ekle (Seçim) -->
+    <div id="addServerModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>Sunucu Ekle</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="server-choice-container">
+                <div class="choice-card" onclick="closeModal('addServerModal'); openModal('createServerModal');">
+                    <div class="choice-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                    </div>
+                    <h3>Sunucu Oluştur</h3>
+                    <p>Yeni bir topluluk oluşturun ve arkadaşlarınızı davet edin</p>
+                </div>
+                <div class="choice-card" onclick="closeModal('addServerModal'); openModal('joinServerModal');">
+                    <div class="choice-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                    </div>
+                    <h3>Sunucuya Katıl</h3>
+                    <p>Mevcut bir sunucuya davet kodu ile katılın</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal: Sunucuya Katıl -->
+    <div id="joinServerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sunucuya Katıl</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="joinServerForm">
+                <div class="form-group">
+                    <label for="inviteCode">Davet Kodu</label>
+                    <input type="text" id="inviteCode" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Katıl</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal: Kategori Oluştur -->
+    <div id="createCategoryModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kategori Oluştur</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createCategoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Kategori Adı</label>
+                    <input type="text" id="categoryName" required minlength="2" maxlength="50">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal: Kanal Oluştur -->
+    <div id="createChannelModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Kanal Oluştur</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createChannelForm">
+                <div class="form-group">
+                    <label for="channelName">Kanal Adı</label>
+                    <input type="text" id="channelName" required minlength="2">
+                </div>
+                <div class="form-group">
+                    <label for="channelCategory">Kategori</label>
+                    <select id="channelCategory">
+                        <option value="">Kategorisiz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="channelType">Kanal Tipi</label>
+                    <select id="channelType">
+                        <option value="text">Metin Kanalı</option>
+                        <option value="voice">Ses Kanalı</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">İptal</button>
+                    <button type="submit" class="btn btn-primary">Oluştur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal: Sunucu Ayarları -->
+    <div id="serverSettingsModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>Sunucu Ayarları</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div class="server-settings-tabs">
+                <button class="server-settings-tab active" data-tab="overview">Genel Bakış</button>
+                <button class="server-settings-tab" data-tab="roles">Roller</button>
+                <button class="server-settings-tab" data-tab="members">Üyeler</button>
+                <button class="server-settings-tab" data-tab="invites">Davetler</button>
+            </div>
+            
+            <!-- Genel Bakış -->
+            <div id="overview" class="server-settings-panel active">
+                <form id="serverSettingsForm">
+                    <div class="form-group">
+                        <label for="serverSettingsName">Sunucu Adı</label>
+                        <input type="text" id="serverSettingsName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serverSettingsDescription">Açıklama</label>
+                        <textarea id="serverSettingsDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Sunucu İkonu</label>
+                        <input type="file" id="serverIconInput" accept="image/jpeg,image/jpg,image/png,image/gif" style="display: none;">
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('serverIconInput').click()">İkon Yükle</button>
+                        <p class="help-text">PNG, JPG veya GIF. Maksimum 2MB.</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </form>
+                
+                <hr style="margin: 24px 0; border-color: var(--bg-tertiary);">
+                
+                <h3 style="color: var(--danger-color); margin-bottom: 12px;">Tehlikeli Bölge</h3>
+                <button class="btn btn-danger" onclick="deleteCurrentServer()">Sunucuyu Sil</button>
+            </div>
+            
+            <!-- Roller -->
+            <div id="roles" class="server-settings-panel">
+                <div class="roles-header">
+                    <h3>Roller</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openCreateRoleModal()">+ Yeni Rol</button>
+                </div>
+                <p class="help-text">Sunucunuzdaki rolleri yönetin ve yetkilendirin.</p>
+                <div id="rolesList" class="roles-list"></div>
+            </div>
+            
+            <!-- Üyeler -->
+            <div id="members" class="server-settings-panel">
+                <div id="serverMembersList"></div>
+            </div>
+            
+            <!-- Davetler -->
+            <div id="invites" class="server-settings-panel">
+                <h3>Aktif Davet Kodu</h3>
+                <div class="invite-code-display">
+                    <code id="currentInviteCode">Loading...</code>
+                    <button class="btn btn-secondary" onclick="copyInviteCode()">Kopyala</button>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary);">Bu kodu arkadaşlarınızla paylaşarak sunucuya davet edebilirsiniz.</p>
+                
+                <hr style="margin: 24px 0; border-color: var(--bg-tertiary);">
+                
+                <button class="btn btn-primary" onclick="generateNewInviteCode()">Yeni Davet Kodu Oluştur</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal: Kullanıcı Profili -->
+    <div id="userProfileModal" class="modal" style="display: none;">
+        <div class="modal-content user-profile-modal">
+            <button class="close-modal profile-close">&times;</button>
+            
+            <div class="profile-banner" id="profileBanner">
+                <div class="profile-banner-overlay"></div>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-avatar-section">
+                    <div class="profile-avatar-wrapper">
+                        <img id="profileAvatar" src="assets/default-avatar.png" alt="Avatar" class="profile-avatar">
+                        <span id="profileStatus" class="profile-status-indicator"></span>
+                    </div>
+                    <div class="profile-badges" id="profileBadges"></div>
+                </div>
+                
+                <div class="profile-info-section">
+                    <div class="profile-username">
+                        <h2 id="profileDisplayName">Kullanıcı</h2>
+                        <span id="profileUsername" class="profile-tag">#0000</span>
+                    </div>
+                    
+                    <div class="profile-divider"></div>
+                    
+                    <div class="profile-about" id="profileAbout" style="display: none;">
+                        <h3>HAKKIMDA</h3>
+                        <p id="profileBio"></p>
+                    </div>
+                    
+                    <div class="profile-status-message" id="profileStatusMessage" style="display: none;">
+                        <h3>DURUM MESAJI</h3>
+                        <p id="profileStatusText"></p>
+                    </div>
+                    
+                    <div class="profile-divider"></div>
+                    
+                    <div class="profile-member-since">
+                        <h3>ÜYELİK TARİHİ</h3>
+                        <p id="profileMemberSince"></p>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-primary profile-action-btn" id="profileSendMessageBtn">
+                            💬 Mesaj Gönder
+                        </button>
+                        <button class="btn btn-secondary profile-action-btn" id="profileAddFriendBtn">
+                            ➕ Arkadaş Ekle
+                        </button>
+                        <button class="btn btn-danger profile-action-btn" id="profileRemoveFriendBtn" style="display: none;">
+                            ✖️ Arkadaşlıktan Çıkar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Context Menu: Mesaj İşlemleri -->
+    <div id="messageContextMenu" class="context-menu" style="display: none;">
+        <div class="context-menu-item" onclick="addReaction()">
+            <span class="context-icon">✅</span>
+            <span>Reaksiyon Ekle</span>
+            <span class="context-arrow">›</span>
+        </div>
+        <div class="context-menu-item" onclick="replyToMessage()">
+            <span class="context-icon">↩️</span>
+            <span>Yanıtla</span>
+            <span class="context-arrow">↩</span>
+        </div>
+        <div class="context-menu-item" onclick="pinMessage()">
+            <span class="context-icon">📌</span>
+            <span>Mesajı Sabitle</span>
+            <span class="context-arrow">📌</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="editMessage()">
+            <span class="context-icon">✏️</span>
+            <span>Mesajı Düzenle</span>
+            <span class="context-arrow">🖊</span>
+        </div>
+        <div class="context-menu-item" onclick="copyMessage()">
+            <span class="context-icon">📋</span>
+            <span>Mesajı Kopyala</span>
+            <span class="context-arrow">📋</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item danger" onclick="deleteMessage()">
+            <span class="context-icon">🗑️</span>
+            <span>Mesajı Sil</span>
+            <span class="context-arrow">🗑</span>
+        </div>
+    </div>
+    
+    <!-- Context Menu: Sunucu İşlemleri -->
+    <div id="serverContextMenu" class="context-menu" style="display: none;">
+        <div class="context-menu-item" onclick="openServerSettingsFromContext()">
+            <span class="context-icon">⚙️</span>
+            <span>Sunucu Ayarları</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item danger" onclick="leaveServerFromContext()">
+            <span class="context-icon">🚪</span>
+            <span>Sunucudan Çık</span>
+        </div>
+    </div>
+    
+    <!-- Context Menu: Kategori İşlemleri -->
+    <div id="categoryContextMenu" class="context-menu" style="display: none;">
+        <div class="context-menu-item" onclick="renameCategoryFromContext()">
+            <span class="context-icon">✏️</span>
+            <span>Yeniden Adlandır</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item danger" onclick="deleteCategoryFromContext()">
+            <span class="context-icon">🗑️</span>
+            <span>Kategoriyi Sil</span>
+        </div>
+    </div>
+    
+    <!-- Context Menu: Kanal İşlemleri -->
+    <div id="channelContextMenu" class="context-menu" style="display: none;">
+        <div class="context-menu-item" onclick="renameChannelFromContext()">
+            <span class="context-icon">✏️</span>
+            <span>Yeniden Adlandır</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item danger" onclick="deleteChannelFromContext()">
+            <span class="context-icon">🗑️</span>
+            <span>Kanalı Sil</span>
+        </div>
+    </div>
+    
+    <!-- Modal: Sunucu Davet -->
+    <div id="inviteModal" class="modal" style="display: none;">
+        <div class="modal-content invite-preview-card">
+            <button class="close-modal">&times;</button>
+            
+            <div class="invite-preview-banner">
+                <img id="inviteServerIcon" src="" alt="Server Icon" class="invite-server-icon">
+            </div>
+            
+            <div class="invite-preview-content">
+                <div class="invite-preview-header">
+                    <h5>Davet Edildiniz</h5>
+                    <h3 id="inviteServerName">Sunucu Adı</h3>
+                </div>
+                
+                <div class="invite-preview-stats">
+                    <div class="invite-stat">
+                        <span class="invite-stat-icon online">●</span>
+                        <span id="inviteOnlineCount">0</span> Çevrimiçi
+                    </div>
+                    <div class="invite-stat">
+                        <span class="invite-stat-icon">●</span>
+                        <span id="inviteMemberCount">0</span> Üye
+                    </div>
+                </div>
+                
+                <div class="invite-preview-description" id="inviteServerDescription"></div>
+                
+                <button id="inviteJoinBtn" class="btn btn-success invite-join-btn">
+                    Sunucuya Katıl
+                </button>
+                
+                <p class="invite-already-member" id="inviteAlreadyMember" style="display: none;">
+                    ✓ Zaten bu sunucunun üyesisiniz
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal: Rol Oluştur/Düzenle -->
+    <div id="roleModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 650px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 id="roleModalTitle">Yeni Rol Oluştur</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            
+            <div style="padding: 20px;">
+                <!-- Rol Temel Bilgileri -->
+                <div class="form-group">
+                    <label for="roleName">Rol Adı</label>
+                    <input type="text" id="roleName" placeholder="Yeni Rol" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="roleColor">Rol Rengi</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="color" id="roleColor" value="#99AAB5" style="width: 60px; height: 40px; cursor: pointer; border: 1px solid var(--bg-accent); border-radius: 4px;">
+                        <input type="text" id="roleColorHex" value="#99AAB5" maxlength="7" placeholder="#99AAB5" style="flex: 1;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="roleHoist">
+                        Üye listesinde ayrı göster
+                    </label>
+                    <p class="help-text">Aktif edilirse, bu role sahip üyeler listede ayrı bir grupta gösterilir.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="roleMentionable">
+                        Rolü mention edilebilir yap
+                    </label>
+                    <p class="help-text">Aktif edilirse, herkes @rolAdı yazarak bu role sahip herkesi etiketleyebilir.</p>
+                </div>
+                
+                <hr style="margin: 24px 0; border-color: var(--bg-tertiary);">
+                
+                <!-- Yetki Yönetimi -->
+                <h3 style="margin-bottom: 16px;">Yetkiler</h3>
+                
+                <div id="permissionsContainer"></div>
+                
+                <div class="modal-footer" style="margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary close-modal">İptal</button>
+                    <button type="button" class="btn btn-danger" id="deleteRoleBtn" onclick="handleDeleteRole()" style="display: none; margin-right: auto;">Sil</button>
+                    <button type="button" class="btn btn-primary" onclick="handleSaveRole()">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/crypto.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/permissions.js"></script>
+    <script src="js/drag-drop.js"></script>
+    <script src="js/reactions.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/mobile-gestures.js"></script>
+    <script src="js/enhanced-features.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

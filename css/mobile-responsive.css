@@ -1,0 +1,621 @@
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+   Discord-Style Swipe Navigation
+   ======================================== */
+
+/* Mobile Overlays */
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.mobile-overlay.left {
+    left: 0;
+}
+
+.mobile-overlay.right {
+    right: 0;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    margin-right: 12px;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--bg-accent);
+}
+
+.mobile-menu-btn:active {
+    transform: scale(0.95);
+}
+
+/* Base Mobile Styles */
+@media (max-width: 768px) {
+    /* Body overflow kontrolü */
+    body.sidebar-open,
+    body.member-list-open {
+        overflow: hidden;
+    }
+    
+    /* Mobile menu butonunu göster */
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Server Sidebar - Başlangıçta gizli */
+    .server-sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        width: 72px;
+        transform: translateX(-72px);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .server-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    /* Channel Sidebar - Başlangıçta gizli */
+    .channel-sidebar {
+        position: fixed;
+        left: 72px;
+        top: 0;
+        height: 100vh;
+        width: 240px;
+        transform: translateX(-312px); /* -(72 + 240) */
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .channel-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    /* Chat Container - Full width */
+    .chat-container {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+    
+    /* Member List - Başlangıçta gizli, sağdan gelecek */
+    .member-list {
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        width: 280px;
+        max-width: 80vw;
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
+    }
+    
+    .member-list.mobile-open {
+        transform: translateX(0);
+    }
+    
+    /* Chat Header - Daha kompakt */
+    .chat-header {
+        padding: 0 12px;
+        height: 56px;
+    }
+    
+    .chat-header h3 {
+        font-size: 16px;
+    }
+    
+    /* Message Input - Daha iyi touch hedefleri */
+    .message-input {
+        padding: 12px;
+    }
+    
+    .message-input input {
+        font-size: 16px; /* iOS zoom önleme */
+        padding: 12px 14px;
+    }
+    
+    .message-input button {
+        padding: 12px 16px;
+        min-height: 44px; /* Touch-friendly */
+    }
+    
+    /* Message List - Daha iyi spacing */
+    .message-list {
+        padding: 12px 8px;
+    }
+    
+    .message-group {
+        padding: 8px 12px;
+        margin-bottom: 4px;
+    }
+    
+    .message-avatar {
+        width: 36px;
+        height: 36px;
+    }
+    
+    /* User Panel - Daha kompakt */
+    .user-panel {
+        padding: 8px;
+    }
+    
+    .user-avatar {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .username {
+        font-size: 13px;
+    }
+    
+    .user-tag {
+        font-size: 11px;
+    }
+    
+    /* Server Icons - Daha küçük */
+    .server-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+    }
+    
+    /* Channel Items - Touch-friendly */
+    .channel-item {
+        padding: 10px 8px 10px 16px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Modal - Full screen on mobile */
+    .modal {
+        padding: 0;
+    }
+    
+    .modal-content {
+        width: 100%;
+        max-width: 100%;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        margin: 0;
+    }
+    
+    /* Context Menu - Daha büyük touch hedefleri */
+    .context-menu-item {
+        padding: 12px 16px;
+        min-height: 44px;
+        font-size: 15px;
+    }
+    
+    /* Friend Item - Touch-friendly */
+    .friend-item {
+        padding: 14px 12px;
+        min-height: 64px;
+    }
+    
+    /* DM Item - Touch-friendly */
+    .dm-item {
+        padding: 10px 12px;
+        min-height: 52px;
+    }
+    
+    /* Hide Active Now panel on mobile */
+    .active-now-panel {
+        display: none !important;
+    }
+    
+    /* Attach button - Better positioning */
+    .attach-btn {
+        width: 36px;
+        height: 36px;
+        left: 4px;
+    }
+    
+    .message-input form input[type="text"] {
+        padding-left: 48px !important;
+    }
+    
+    /* Better scroll behavior on mobile */
+    .message-list {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    
+    .channel-sidebar,
+    .member-list {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+}
+
+/* Small Mobile (< 375px) */
+@media (max-width: 375px) {
+    .server-sidebar {
+        width: 60px;
+        transform: translateX(-60px);
+    }
+    
+    .server-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .channel-sidebar {
+        left: 60px;
+        width: 200px;
+        transform: translateX(-260px);
+    }
+    
+    .channel-sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .server-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    
+    .member-list {
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .chat-header h3 {
+        font-size: 14px;
+    }
+    
+    .message-input button {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Tablet Portrait (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .server-sidebar {
+        width: 72px;
+    }
+    
+    .channel-sidebar {
+        width: 220px;
+    }
+    
+    .member-list {
+        width: 200px;
+    }
+    
+    .message-list {
+        padding: 16px 20px;
+    }
+    
+    /* Hide active now on tablet too */
+    .active-now-panel {
+        display: none !important;
+    }
+}
+
+/* Landscape Mobile (height < 500px) */
+@media (max-height: 500px) and (orientation: landscape) {
+    .chat-header {
+        height: 48px;
+    }
+    
+    .user-panel {
+        padding: 6px;
+    }
+    
+    .message-list {
+        padding: 8px;
+    }
+    
+    .message-group {
+        padding: 6px 8px;
+        margin-bottom: 2px;
+    }
+    
+    .message-input {
+        padding: 8px;
+    }
+    
+    /* Daha kompakt server sidebar */
+    .server-list-header {
+        margin-bottom: 4px;
+    }
+    
+    .server-icon {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 4px;
+    }
+}
+
+/* Touch-specific improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Daha büyük tıklanabilir alanlar */
+    .icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Better button feedback */
+    .btn:active,
+    .icon-btn:active {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .channel-item:hover,
+    .server-icon:hover,
+    .message-group:hover {
+        background: initial;
+    }
+    
+    /* Active states instead */
+    .channel-item:active {
+        background: var(--bg-accent);
+    }
+    
+    .server-icon:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Swipe Gesture Visual Feedback */
+.swipe-indicator {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 1001;
+}
+
+.swipe-indicator.left {
+    left: 20px;
+}
+
+.swipe-indicator.right {
+    right: 20px;
+}
+
+.swipe-indicator.active {
+    opacity: 1;
+    animation: pulse 0.6s ease infinite;
+}
+
+/* Loading States for Mobile */
+.mobile-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.mobile-loading .spinner {
+    margin-right: 12px;
+}
+
+/* Empty States - Better on mobile */
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.empty-state-subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+/* Pull to Refresh Indicator */
+.pull-to-refresh {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.2s ease;
+}
+
+.pull-to-refresh.active {
+    top: 10px;
+}
+
+.pull-to-refresh .spinner {
+    width: 30px;
+    height: 30px;
+}
+
+/* Safe Area Insets (iPhone notch support) */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    
+    .chat-header {
+        padding-top: max(12px, env(safe-area-inset-top));
+    }
+    
+    .message-input {
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    
+    .server-sidebar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Prevent text selection during swipe */
+.mobile-mode.swiping * {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Smooth animations for mobile */
+@media (prefers-reduced-motion: no-preference) {
+    .server-sidebar,
+    .channel-sidebar,
+    .member-list {
+        will-change: transform;
+    }
+}
+
+/* Reduce animations for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .server-sidebar,
+    .channel-sidebar,
+    .member-list,
+    .mobile-overlay {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+    /* iOS Safari fixes */
+    .message-input input {
+        font-size: 16px; /* Prevent zoom on focus */
+    }
+    
+    /* Fix for iOS scroll */
+    .message-list {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Fix for iOS safe area */
+    .chat-container {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Dark mode adjustments for mobile */
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+    .mobile-overlay {
+        background: rgba(0, 0, 0, 0.85);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .mobile-overlay {
+        background: rgba(0, 0, 0, 0.9);
+    }
+    
+    .server-sidebar,
+    .channel-sidebar,
+    .member-list {
+        border-right: 2px solid var(--text-primary);
+    }
+}
+
+/* Animation classes for mobile */
+.slide-in-mobile {
+    animation: slideInMobile 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInMobile {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-mobile {
+    animation: fadeInMobile 0.2s ease;
+}
+
+@keyframes fadeInMobile {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Haptic feedback simulation */
+@keyframes haptic {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.98);
+    }
+}
+
+.haptic-feedback {
+    animation: haptic 0.1s ease;
+}
+
+

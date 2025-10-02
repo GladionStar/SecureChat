@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Giriş Yap</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/modern-effects.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1><a href="index.html" style="color: inherit; text-decoration: none;">SecureChat</a></h1>
+                <p>Uçtan uca şifreli mesajlaşma platformu</p>
+            </div>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı veya Email</label>
+                    <input type="text" id="username" name="username" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <input type="password" id="password" name="password" required autocomplete="current-password">
+                </div>
+                
+                <div id="loginError" class="error-message" style="display: none;"></div>
+                
+                <button type="submit" class="btn btn-primary">Giriş Yap</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Hesabınız yok mu? <a href="register.html">Kayıt Olun</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/crypto.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

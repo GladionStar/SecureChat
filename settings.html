@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Ayarlar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/modern-effects.css">
+    <link rel="stylesheet" href="css/theme-cards.css">
+    <!-- Cropper.js for image cropping -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+</head>
+<body class="app-page">
+    <div class="settings-container">
+        <!-- Sidebar -->
+        <div class="settings-sidebar">
+            <div class="settings-header">
+                <h2>Ayarlar</h2>
+            </div>
+            <nav class="settings-nav">
+                <button class="settings-nav-item active" data-section="profile">
+                    <span class="nav-icon">👤</span>
+                    Profilim
+                </button>
+                <button class="settings-nav-item" data-section="account">
+                    <span class="nav-icon">🔐</span>
+                    Hesap Güvenliği
+                </button>
+                <button class="settings-nav-item" data-section="privacy">
+                    <span class="nav-icon">🛡️</span>
+                    Gizlilik
+                </button>
+                <button class="settings-nav-item" data-section="appearance">
+                    <span class="nav-icon">🎨</span>
+                    Görünüm
+                </button>
+                <button class="settings-nav-item" data-section="notifications">
+                    <span class="nav-icon">🔔</span>
+                    Bildirimler
+                </button>
+                <button class="settings-nav-item" data-section="encryption">
+                    <span class="nav-icon">🔒</span>
+                    Şifreleme
+                </button>
+                <div class="settings-separator"></div>
+                <button class="settings-nav-item danger" onclick="backToApp()">
+                    <span class="nav-icon">←</span>
+                    Geri Dön
+                </button>
+            </nav>
+        </div>
+
+        <!-- Content -->
+        <div class="settings-content">
+            <!-- Profil Ayarları -->
+            <div id="profile" class="settings-section active">
+                <h2 class="section-title">Profil Ayarları</h2>
+                
+                <div class="settings-card">
+                    <h3>Profil Banner</h3>
+                    <div class="banner-upload">
+                        <div id="currentBanner" class="banner-preview" style="background: linear-gradient(135deg, #5865f2 0%, #40444b 100%)">
+                            <div class="banner-overlay">Banner Yok</div>
+                        </div>
+                        <div class="banner-actions">
+                            <input type="file" id="bannerInput" accept="image/jpeg,image/jpg,image/png,image/gif" style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('bannerInput').click()">Banner Yükle</button>
+                            <button class="btn btn-secondary" onclick="removeBanner()" style="margin-left: 8px;">Banner Kaldır</button>
+                            <p class="help-text">PNG, JPG veya GIF. Maksimum 5MB. Önerilen boyut: 600x200px</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-card">
+                    <h3>Avatar</h3>
+                    <div class="avatar-upload">
+                        <img id="currentAvatar" src="assets/default-avatar.png" alt="Avatar" class="avatar-preview">
+                        <div class="avatar-actions">
+                            <input type="file" id="avatarInput" accept="image/jpeg,image/jpg,image/png,image/gif" style="display: none;">
+                            <button class="btn btn-primary" onclick="document.getElementById('avatarInput').click()">Avatar Yükle</button>
+                            <p class="help-text">PNG, JPG veya GIF. Maksimum 2MB.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Kullanıcı Bilgileri</h3>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileUsername">Kullanıcı Adı</label>
+                            <input type="text" id="profileUsername" disabled>
+                            <p class="help-text">Kullanıcı adınız değiştirilemez</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileDisplayName">Görünen İsim</label>
+                            <input type="text" id="profileDisplayName" placeholder="Görünen isminiz">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" placeholder="email@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileBio">Hakkımda</label>
+                            <textarea id="profileBio" name="bio" rows="3" placeholder="Kendinizi tanıtın..." maxlength="200"></textarea>
+                            <p class="help-text"><span id="bioCount">0</span>/200 karakter</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profileStatusMessage">Durum Mesajı</label>
+                            <input type="text" id="profileStatusMessage" name="status_message" placeholder="Bugün ne yapıyorsunuz?" maxlength="100">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Hesap Güvenliği -->
+            <div id="account" class="settings-section">
+                <h2 class="section-title">Hesap Güvenliği</h2>
+                
+                <div class="settings-card">
+                    <h3>Şifre Değiştir</h3>
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Mevcut Şifre</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newPassword">Yeni Şifre</label>
+                            <input type="password" id="newPassword" required minlength="8">
+                            <p class="help-text">En az 8 karakter</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword">Yeni Şifre (Tekrar)</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Şifreyi Güncelle</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h3>İki Faktörlü Kimlik Doğrulama (2FA)</h3>
+                    <p class="help-text">Hesabınıza ekstra güvenlik katmanı ekleyin</p>
+                    <button class="btn btn-secondary" disabled>Yakında Gelecek</button>
+                </div>
+
+                <div class="settings-card danger-zone">
+                    <h3>Tehlikeli Bölge</h3>
+                    <p class="help-text">Bu işlemler geri alınamaz!</p>
+                    <button class="btn btn-danger" onclick="deleteAccount()">Hesabı Sil</button>
+                </div>
+            </div>
+
+            <!-- Gizlilik Ayarları -->
+            <div id="privacy" class="settings-section">
+                <h2 class="section-title">Gizlilik Ayarları</h2>
+                
+                <div class="settings-card">
+                    <h3>Kim sizi görebilir?</h3>
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Profil Görünürlüğü</strong>
+                                <p class="help-text">Herkes profilinizi görebilir</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="profileVisibility" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Online Durumu Göster</strong>
+                                <p class="help-text">Çevrimiçi olduğunuzda göster</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="showOnlineStatus" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Okundu Bilgisi</strong>
+                                <p class="help-text">Mesajları okuduğunuzda bildir</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="readReceipts" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Arkadaşlık İstekleri</h3>
+                    <div class="form-group">
+                        <label for="friendRequestSetting">Kim size arkadaşlık isteği gönderebilir?</label>
+                        <select id="friendRequestSetting">
+                            <option value="everyone">Herkes</option>
+                            <option value="friends_of_friends">Arkadaşlarımın arkadaşları</option>
+                            <option value="none">Kimse</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Engellenen Kullanıcılar</h3>
+                    <div id="blockedUsersList">
+                        <p class="help-text">Engellenmiş kullanıcı yok</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Görünüm Ayarları -->
+            <div id="appearance" class="settings-section">
+                <h2 class="section-title">Görünüm</h2>
+                
+                <div class="settings-card">
+                    <h3>Renk Teması</h3>
+                    <p class="help-text">SecureChat'i kendi tarzınıza göre özelleştirin</p>
+                    <div id="themeGrid" class="theme-grid"></div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Yazı Boyutu</h3>
+                    <div class="slider-group">
+                        <input type="range" id="fontSizeSlider" min="12" max="20" value="14" step="1">
+                        <div class="slider-labels">
+                            <span>Küçük</span>
+                            <span>Orta</span>
+                            <span>Büyük</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Mesaj Gösterimi</h3>
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Kompakt Mod</strong>
+                                <p class="help-text">Mesajları daha sıkı göster</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="compactMode">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Emoji Animasyonları</strong>
+                                <p class="help-text">Animasyonlu emoji'leri oynat</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="emojiAnimations" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bildirim Ayarları -->
+            <div id="notifications" class="settings-section">
+                <h2 class="section-title">Bildirimler</h2>
+                
+                <div class="settings-card">
+                    <h3>Masaüstü Bildirimleri</h3>
+                    <button id="enableNotifications" class="btn btn-primary">Bildirimleri Etkinleştir</button>
+                    <p class="help-text">Yeni mesajlar için masaüstü bildirimleri alın</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Bildirim Ayarları</h3>
+                    <div class="toggle-group">
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Tüm Mesajlar</strong>
+                                <p class="help-text">Her mesaj için bildirim al</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="notifyAllMessages" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Sadece Bahsedilme</strong>
+                                <p class="help-text">Sadece adınız geçtiğinde bildirim al</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="notifyMentions">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>DM Bildirimleri</strong>
+                                <p class="help-text">Direkt mesajlar için bildirim</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="notifyDMs" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-item">
+                            <div>
+                                <strong>Ses Bildirimleri</strong>
+                                <p class="help-text">Bildirim sesi çal</p>
+                            </div>
+                            <label class="toggle">
+                                <input type="checkbox" id="notificationSound" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Şifreleme Ayarları -->
+            <div id="encryption" class="settings-section">
+                <h2 class="section-title">Şifreleme</h2>
+                
+                <div class="settings-card">
+                    <h3>Şifreleme Durumu</h3>
+                    <div class="encryption-status">
+                        <div class="status-indicator success">
+                            <span class="status-icon">✓</span>
+                            <span>Uçtan Uca Şifreleme Aktif</span>
+                        </div>
+                        <p class="help-text">Tüm mesajlarınız RSA-2048 + AES-256 ile şifrelenmektedir</p>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Public Key</h3>
+                    <textarea id="publicKeyDisplay" readonly rows="6"></textarea>
+                    <button class="btn btn-secondary" onclick="copyPublicKey()">Kopyala</button>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Anahtar Yönetimi</h3>
+                    <div class="key-actions">
+                        <button class="btn btn-secondary" onclick="exportKeys()">Anahtarları Dışa Aktar</button>
+                        <button class="btn btn-secondary" onclick="regenerateKeys()">Yeni Anahtar Çifti Oluştur</button>
+                    </div>
+                    <p class="help-text warning">⚠️ Yeni anahtar oluşturursanız, eski mesajların şifresini çözemeyebilirsiniz</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Güvenlik Kodu Doğrulama</h3>
+                    <p class="help-text">Arkadaşlarınızla güvenlik kodlarınızı karşılaştırarak iletişiminizin güvenli olduğunu doğrulayın</p>
+                    <button class="btn btn-secondary">Güvenlik Kodunu Göster</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Crop Modal -->
+    <div id="imageCropModal" class="crop-modal" style="display: none;">
+        <div class="crop-modal-overlay"></div>
+        <div class="crop-modal-content">
+            <div class="crop-modal-header">
+                <h3 id="cropModalTitle">Resmi Düzenle</h3>
+                <button class="crop-close-btn" onclick="closeCropModal()">✕</button>
+            </div>
+            
+            <div class="crop-container">
+                <img id="cropImage" src="" alt="Crop">
+            </div>
+            
+            <div class="crop-controls">
+                <div class="crop-zoom">
+                    <label>
+                        <span>🔍</span>
+                        <input type="range" id="cropZoom" min="0" max="2" step="0.01" value="1">
+                    </label>
+                </div>
+                <div class="crop-buttons">
+                    <button class="btn btn-secondary" onclick="closeCropModal()">İptal</button>
+                    <button class="btn btn-primary btn-glow" onclick="applyCrop()">Kaydet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cropper.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="js/crypto.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
+

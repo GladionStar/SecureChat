@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - Uçtan Uca Şifreli Mesajlaşma</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="10" fill="url(#logo-gradient)"/>
+                    <path d="M20 8L12 12V20C12 25.5 15.5 30.5 20 32C24.5 30.5 28 25.5 28 20V12L20 8Z" fill="white"/>
+                    <path d="M18 20L19.5 21.5L23 18" stroke="#5865F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#5865F2"/>
+                            <stop offset="1" stop-color="#7289DA"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">SecureChat</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#features" class="nav-link">Özellikler</a>
+                <a href="#security" class="nav-link">Güvenlik</a>
+                <a href="#download" class="nav-link">İndir</a>
+                <a href="login.html" class="nav-btn nav-btn-login">Giriş Yap</a>
+                <a href="register.html" class="nav-btn nav-btn-primary">Kayıt Ol</a>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" class="mobile-link">Özellikler</a>
+        <a href="#security" class="mobile-link">Güvenlik</a>
+        <a href="#download" class="mobile-link">İndir</a>
+        <a href="login.html" class="mobile-link">Giriş Yap</a>
+        <a href="register.html" class="mobile-btn">Kayıt Ol</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="stars"></div>
+        </div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line animate-in">GÜVENLI SOHBET</span>
+                    <span class="title-line animate-in delay-1">UÇTAN UÇA</span>
+                    <span class="title-line animate-in delay-2">ŞİFRELİ</span>
+                </h1>
+                
+                <p class="hero-description animate-in delay-3">
+                    SecureChat ile arkadaşlarınızla güvenli şekilde sohbet edin, 
+                    sunucular oluşturun ve topluluklar kurun. Tüm mesajlarınız 
+                    uçtan uca şifreleme ile korunur. Gizliliğiniz bizim önceliğimiz.
+                </p>
+                
+                <div class="hero-buttons animate-in delay-4">
+                    <a href="register.html" class="btn btn-primary btn-large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Ücretsiz Başla
+                    </a>
+                    <a href="app.html" class="btn btn-secondary btn-large">
+                        Tarayıcıda Aç
+                    </a>
+                </div>
+                
+                <div class="hero-stats animate-in delay-5">
+                    <div class="stat">
+                        <div class="stat-number">100K+</div>
+                        <div class="stat-label">Aktif Kullanıcı</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">1M+</div>
+                        <div class="stat-label">Günlük Mesaj</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual animate-in delay-2">
+                <div class="mockup-container">
+                    <div class="mockup-glow"></div>
+                    <div class="mockup-phone floating-delayed">
+                        <div class="phone-screen">
+                            <img src="assets/mockup-desktop.png" alt="SecureChat Mobile" class="phone-mockup-image" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+                    <div class="floating-icon icon-1">🔒</div>
+                    <div class="floating-icon icon-2">💬</div>
+                    <div class="floating-icon icon-3">🛡️</div>
+                    <div class="floating-icon icon-4">⚡</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Neden SecureChat?</h2>
+            <p class="section-subtitle">Modern, güvenli ve kullanıcı dostu iletişim platformu</p>
+            
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Uçtan Uca Şifreleme</h3>
+                    <p class="feature-description">
+                        Tüm mesajlarınız Signal Protocol ile şifrelenir. Sadece siz ve 
+                        muhataplarınız mesajları okuyabilir.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card reveal delay-1">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Sunucu & Kanallar</h3>
+                    <p class="feature-description">
+                        Discord gibi sunucular oluşturun, kategoriler ve kanallar 
+                        ile organize edin, topluluğunuzu yönetin.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card reveal delay-2">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Arkadaş Sistemi</h3>
+                    <p class="feature-description">
+                        Arkadaş ekleyin, direkt mesajlaşın, grup sohbetleri 
+                        oluşturun. Güvenli ve özel iletişim.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card reveal">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Dosya Paylaşımı</h3>
+                    <p class="feature-description">
+                        2GB'a kadar dosya gönderin. Resimler, videolar, dökümanlar 
+                        - hepsi şifrelenmiş şekilde.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card reveal delay-1">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Reactions & Emoji</h3>
+                    <p class="feature-description">
+                        Mesajlara reaksiyon ekleyin, özel emoji kullanın, 
+                        kendini ifade etmenin yeni yolları.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card reveal delay-2">
+                    <div class="feature-icon">
+                        <div class="icon-glow"></div>
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Roller & Yetkiler</h3>
+                    <p class="feature-description">
+                        Detaylı rol sistemi ile sunucunuzu yönetin. Yetkiler, 
+                        renkler, hiyerarşi - tam kontrol.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="security" id="security">
+        <div class="container">
+            <div class="security-content">
+                <div class="security-visual reveal">
+                    <div class="security-shield">
+                        <div class="shield-glow"></div>
+                        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                            <path d="M100 20L40 50V100C40 137.5 62.5 172.5 100 185C137.5 172.5 160 137.5 160 100V50L100 20Z" 
+                                  fill="url(#shield-gradient)" stroke="url(#shield-stroke)" stroke-width="3"/>
+                            <path d="M80 100L92.5 112.5L120 85" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="shield-gradient" x1="40" y1="20" x2="160" y2="185">
+                                    <stop stop-color="#5865F2" stop-opacity="0.3"/>
+                                    <stop offset="1" stop-color="#7289DA" stop-opacity="0.1"/>
+                                </linearGradient>
+                                <linearGradient id="shield-stroke" x1="40" y1="20" x2="160" y2="185">
+                                    <stop stop-color="#5865F2"/>
+                                    <stop offset="1" stop-color="#7289DA"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="security-text reveal delay-1">
+                    <h2 class="section-title">Güvenliğiniz Önceliğimiz</h2>
+                    <p class="section-description">
+                        SecureChat, modern kriptografi standartları ile verilerinizi korur.
+                    </p>
+                    
+                    <div class="security-features">
+                        <div class="security-item">
+                            <div class="security-check">✓</div>
+                            <div>
+                                <h4>Signal Protocol</h4>
+                                <p>Endüstri standardı uçtan uca şifreleme</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-check">✓</div>
+                            <div>
+                                <h4>Zero-Knowledge</h4>
+                                <p>Sunucularımız mesaj içeriğini göremez</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-check">✓</div>
+                            <div>
+                                <h4>Açık Kaynak</h4>
+                                <p>Kodumuz herkese açık ve denetlenebilir</p>
+                            </div>
+                        </div>
+                        
+                        <div class="security-item">
+                            <div class="security-check">✓</div>
+                            <div>
+                                <h4>2FA Desteği</h4>
+                                <p>İki faktörlü kimlik doğrulama ile ekstra güvenlik</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="download">
+        <div class="cta-background">
+            <div class="gradient-orb orb-cta-1"></div>
+            <div class="gradient-orb orb-cta-2"></div>
+        </div>
+        
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Hemen Başlayın</h2>
+                <p class="cta-description">
+                    Ücretsiz hesap oluşturun ve güvenli iletişimin keyfini çıkarın.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-white btn-large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Hesap Oluştur
+                    </a>
+                    <a href="app.html" class="btn btn-outline btn-large">
+                        Tarayıcıda Dene
+                    </a>
+                </div>
+                
+                <p class="cta-note">
+                    Zaten hesabınız var mı? <a href="login.html">Giriş yapın</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="10" fill="url(#footer-logo-gradient)"/>
+                            <path d="M20 8L12 12V20C12 25.5 15.5 30.5 20 32C24.5 30.5 28 25.5 28 20V12L20 8Z" fill="white"/>
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop stop-color="#5865F2"/>
+                                    <stop offset="1" stop-color="#7289DA"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>SecureChat</span>
+                    </div>
+                    <p class="footer-tagline">Güvenli iletişimin yeni adresi</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Ürün</h4>
+                        <a href="#features">Özellikler</a>
+                        <a href="#security">Güvenlik</a>
+                        <a href="#download">İndir</a>
+                        <a href="#">Fiyatlandırma</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Şirket</h4>
+                        <a href="#">Hakkımızda</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Kariyer</a>
+                        <a href="#">İletişim</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Destek</h4>
+                        <a href="#">Yardım Merkezi</a>
+                        <a href="#">API Dokümantasyonu</a>
+                        <a href="#">Durum</a>
+                        <a href="#">Topluluk</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Yasal</h4>
+                        <a href="#">Gizlilik Politikası</a>
+                        <a href="#">Kullanım Şartları</a>
+                        <a href="#">KVKK</a>
+                        <a href="#">Çerezler</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 SecureChat. Tüm hakları saklıdır.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Discord">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/landing.js"></script>
+</body>
+</html>
+
